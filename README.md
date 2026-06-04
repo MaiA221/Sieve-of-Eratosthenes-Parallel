@@ -47,7 +47,7 @@ python arquitetura_teste_paralelo.py
 ou
 
 ```bash
-python aquitetura_teste_reservado.py
+python arquitetura_teste_reservado.py
 ```
 
 ## Tecnologias

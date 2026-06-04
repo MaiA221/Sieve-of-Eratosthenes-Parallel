@@ -7,11 +7,9 @@ import psutil
 
 primos_base_global = None
 
-def init_worker(pb, cpu_id):
+def init_worker(pb):
     global primos_base_global
     primos_base_global = pb
-    # Cada worker fixado no SEU núcleo específico
-    psutil.Process().cpu_affinity([cpu_id])
 
 def gerar_primos_base(limite):
     is_prime = np.ones(limite + 1, dtype=bool)
@@ -40,7 +38,7 @@ def calculo_primo(inicio, fim, cpu_id):
     return np.where(is_prime)[0] + inicio
 
 if __name__ == '__main__':
-    # Verifica se o isolamento do GRUB está ativo
+    # Exibe as CPUs visíveis ao processso principal
     total_cpus = os.cpu_count()
     print(f"CPUs totais do sistema : {total_cpus}")
     print(f"CPUs visíveis ao processo principal: {psutil.Process().cpu_affinity()}")
@@ -56,7 +54,7 @@ if __name__ == '__main__':
     limite = int(n**0.5) + 1
     primos_base = gerar_primos_base(limite)
 
-    # Núcleos isolados via GRUB — exclusivos para os workers
+    # Núcleos destinados aos workers por afinidade de CPU
     nucleos_workers = [2, 3, 4, 5, 6, 7]
 
     for num_nucleos in [1, 2, 4, 6]:
@@ -78,7 +76,7 @@ if __name__ == '__main__':
         pool = mp.Pool(
             processes=num_nucleos,
             initializer=init_worker,
-            initargs=(primos_base, nucleos_selecionados[0])
+            initargs=(primos_base,)
         )
 
         tracemalloc.start()
