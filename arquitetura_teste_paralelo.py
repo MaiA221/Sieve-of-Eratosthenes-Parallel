@@ -2,7 +2,6 @@ import numpy as np
 import multiprocessing as mp
 import time
 import tracemalloc
-import os
 
 primos_base_global = None
 
