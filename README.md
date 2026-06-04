@@ -23,7 +23,7 @@ Versão paralela utilizando:
 - Processamento simultâneo em múltiplos núcleos
 - Medição de desempenho
 
-### aquitetura_teste_reservado.py
+### arquitetura_teste_reservado.py
 
 Versão avançada utilizando:
 
